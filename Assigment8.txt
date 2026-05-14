@@ -1,0 +1,213 @@
+Part A – Database & Collection
+use CompanyDB:
+
+db.createCollection("employees")
+
+Part B – Insert Documents:
+
+db.employees.insertMany([
+{
+  empId: 101,
+  name: "Arun",
+  department: "IT",
+  salary: 60000,
+  city: "Delhi",
+  age: 28
+},
+{
+  empId: 102,
+  name: "Bala",
+  department: "HR",
+  salary: 45000,
+  city: "Mumbai",
+  age: 32
+},
+{
+  empId: 103,
+  name: "Charan",
+  department: "Sales",
+  salary: 40000,
+  city: "Delhi",
+  age: 25
+},
+{
+  empId: 104,
+  name: "Anil",
+  department: "IT",
+  salary: 70000,
+  city: "Chennai",
+  age: 29
+},
+{
+  empId: 105,
+  name: "Kiran",
+  department: "Accts",
+  salary: 55000,
+  city: "Mumbai",
+  age: 35
+}
+])
+db.employees.insertOne({
+  empId: 106,
+  name: "Aman",
+  department: "IT",
+  salary: 65000,
+  city: "Delhi",
+  age: 27
+})
+Part C – CRUD Operations:
+
+// 5
+db.employees.find()
+
+// 6
+db.employees.find({}, {name:1, salary:1, _id:0})
+
+// 7
+db.employees.find({city: "Delhi"})
+
+// 8
+db.employees.find({salary: {$gt: 50000}})
+
+// 9
+db.employees.find({department: "IT"})
+
+// 10
+db.employees.find({age: {$lt: 30}})
+
+// 11
+db.employees.updateOne({empId:101}, {$set:{salary:65000}})
+
+// 12
+db.employees.updateMany({city:"Mumbai"}, {$set:{city:"Bangalore"}})
+
+// 13
+db.employees.updateMany(
+  {department:"IT"},
+  {$inc:{salary:5000}}
+)
+
+// 14
+db.employees.updateMany({}, {$set:{bonus:5000}})
+🔹 Delete
+// 15
+db.employees.deleteOne({empId:105})
+
+// 16
+db.employees.deleteMany({department:"Sales"})
+
+// 17
+db.employees.deleteMany({salary:{$lt:40000}})
+
+Part D – Operators Practice:
+
+// 18
+db.employees.find({salary:{$gte:60000}})
+
+// 19
+db.employees.find({age:{$gte:25, $lte:30}})
+
+// 20
+db.employees.find({salary:{$ne:45000}})
+
+// 21
+db.employees.find({
+  $and: [{city:"Delhi"}, {salary:{$gt:50000}}]
+})
+
+// 22
+db.employees.find({
+  $or: [{city:"Delhi"}, {city:"Mumbai"}]
+})
+
+// 23
+db.employees.find({
+  department: {$ne:"HR"}
+})
+
+// 24
+db.employees.find({name:/^A/})
+
+// 25
+db.employees.find({name:/n$/})
+
+// 26
+db.employees.find({department:/IT/})
+
+Part E – Sorting & Limiting:
+
+// 27
+db.employees.find().sort({salary:1})
+
+// 28
+db.employees.find().sort({salary:-1})
+
+// 29
+db.employees.find().sort({salary:-1}).limit(3)
+
+// 30
+db.employees.find().skip(2)
+
+Part F – Aggregation:
+
+// 31
+db.employees.aggregate([
+  {$group:{_id:null, avgSalary:{$avg:"$salary"}}}
+])
+
+// 32
+db.employees.aggregate([
+  {$group:{_id:null, maxSalary:{$max:"$salary"}}}
+])
+
+// 33
+db.employees.aggregate([
+  {$group:{_id:null, minSalary:{$min:"$salary"}}}
+])
+
+// 34
+db.employees.aggregate([
+  {$group:{_id:"$department", totalSalary:{$sum:"$salary"}}}
+])
+
+// 35
+db.employees.aggregate([
+  {$group:{_id:"$department", count:{$sum:1}}}
+])
+
+Part G – Indexing:
+
+// 36
+db.employees.createIndex({department:1})
+
+// 37
+db.employees.createIndex({city:1, salary:-1})
+
+// 38
+db.employees.getIndexes()
+
+Part H – Advanced Queries:
+
+// 39
+db.employees.distinct("city")
+
+// 40
+db.employees.countDocuments()
+
+// 41 (Second highest salary)
+db.employees.find()
+.sort({salary:-1})
+.skip(1)
+.limit(1)
+
+// 42
+db.employees.updateMany({}, {$rename:{city:"location"}})
+
+// 43
+db.employees.updateMany({}, {$unset:{bonus:""}})
+
+// 44
+db.employees.drop()
+
+// 45
+db.dropDatabase()
